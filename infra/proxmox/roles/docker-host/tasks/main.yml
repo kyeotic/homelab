@@ -40,7 +40,7 @@
 
 - name: configure Docker daemon
   ansible.builtin.copy:
-    content: "{{ {'log-driver': docker_log_driver} | to_json }}"
+    content: "{{ {'log-driver': docker_log_driver, 'default-address-pools': docker_default_address_pools} | to_json }}"
     dest: /etc/docker/daemon.json
     mode: '0644'
   notify: restart docker
