@@ -15,6 +15,42 @@ services:
     network_mode: host
     ports:
       - 8123:8123
+    depends_on:
+      huesyncbox-install:
+        condition: service_completed_successfully
+        restart: true
+  # One-shot: installs the Hue Sync Box custom integration (HA has no built-in one;
+  # https://github.com/mvdwetering/huesyncbox) into custom_components before HA starts.
+  # It skips the download when that version is already there. To upgrade, set VERSION
+  # and SHA256 (sha256sum of the release's huesyncbox.zip), and check the release's
+  # hacs.json "homeassistant" minimum against the running HA version.
+  huesyncbox-install:
+    container_name: homeassistant-huesyncbox-install
+    image: alpine:3.22
+    restart: "no"
+    environment:
+      VERSION: v3.2.3
+      SHA256: 06dac3b7bfc563a11d7aaf5e08eaf5a2b58a8ef6a7e2ce6f6d378889d9c7d8f6
+    volumes:
+      - /mnt/app_config/homeassistant:/config
+    command:
+      - sh
+      - -euc
+      - |
+        dest=/config/custom_components/huesyncbox
+        if [ "$$(cat "$$dest/.version" 2>/dev/null)" = "$$VERSION" ]; then
+          echo "huesyncbox $$VERSION already installed"; exit 0
+        fi
+        stage=/config/custom_components/.huesyncbox-staging
+        trap 'rm -rf "$$stage" "$$stage.zip"' EXIT
+        rm -rf "$$stage"; mkdir -p "$$stage"
+        wget -qO "$$stage.zip" "https://github.com/mvdwetering/huesyncbox/releases/download/$$VERSION/huesyncbox.zip"
+        echo "$$SHA256  $$stage.zip" | sha256sum -c -
+        unzip -q "$$stage.zip" -d "$$stage"
+        echo "$$VERSION" > "$$stage/.version"
+        rm -rf "$$dest" "$$stage.zip"
+        mv "$$stage" "$$dest"
+        echo "huesyncbox $$VERSION installed"
   code-server:
     container_name: homeassistant-code-server
     image: lscr.io/linuxserver/code-server:latest
