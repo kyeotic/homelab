@@ -27,6 +27,7 @@ This document details the network design for the homelab.
 | Docker       | 192.168.0.20    | Docker host (Arcane)                         |
 | Coen's Range | 192.168.0.21-30 | Coen's IP Range for local devices            |
 | Kye-1        | 192.168.0.100   | Tims Main PC                                 |
+| SteamMachine | 192.168.0.104   | SteaMachine in Living Room                   |
 | KyeNAS       | 192.168.0.200   | Old Synology NAS, deprecated                 |
 
 
