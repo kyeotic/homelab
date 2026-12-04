@@ -7,7 +7,6 @@ Sources (Apple TV, Steam Machine) → Denon AVR-X1700H → Hue Sync Box → LG T
 | Device        | IP             | Notes                                                         |
 | ------------- | -------------- | ------------------------------------------------------------- |
 | Denon         | 192.168.0.124  | "Home Theater". Not in Home Assistant. Steam Machine = AUX1    |
-| Hue Sync Box  | DHCP           | `huesyncbox` custom integration (installed by the compose file). It finds the box over zeroconf and follows address changes, so no reservation is needed |
 | LG TV         | 192.168.20.93  | Separate VLAN. `media_player.living_room_tv`                   |
 | Steam Machine | 192.168.0.104  | `steamdeck.local`                                              |
 
